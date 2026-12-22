@@ -153,8 +153,29 @@
   </style>
   <!-- O visual pronto. Mudou alguma classe? Rode: python ferramentas/gerar_css.py athos -->
   <link rel="stylesheet" href="css/tailwind.css">
+  <!-- Acessibilidade (Lei 13.146/2015, art. 63): o símbolo em destaque, o atalho para pular o menu e a letra maior -->
+  <style>
+    #pular-menu { position: fixed; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; border-radius: 8px; background: #0F172A; color: #fff; font-weight: 700; }
+    #pular-menu:focus { top: 12px; }
+    #botao-acessivel { position: fixed; left: 20px; bottom: 20px; z-index: 30; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #0F172A; color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 23, 42, .28); }
+    #botao-acessivel svg { width: 28px; height: 28px; }
+    #janela-acessivel { width: min(440px, calc(100% - 32px)); margin: auto; padding: 24px; border: 0; border-radius: 14px; background: #fff; color: #1e293b; font-size: 1rem; line-height: 1.6; }
+    #janela-acessivel::backdrop { background: rgba(15, 23, 42, .55); }
+    #janela-acessivel h2 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; }
+    #janela-acessivel p { margin: 0 0 14px; }
+    #janela-acessivel a { text-decoration: underline; font-weight: 700; }
+    #janela-acessivel .ac-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    #janela-acessivel button { min-height: 44px; padding: 8px 18px; border: 2px solid #0F172A; border-radius: 8px; background: #fff; color: #0F172A; font-weight: 700; cursor: pointer; }
+    #janela-acessivel button[aria-pressed="true"], #janela-acessivel #ac-fechar { background: #0F172A; color: #fff; }
+    #pular-menu:focus-visible, #botao-acessivel:focus-visible, #janela-acessivel :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    html.letra-maior { font-size: 118%; }
+    @media print { #botao-acessivel, #pular-menu { display: none; } }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+  <a id="pular-menu" href="#conteudo">Pular para o conteúdo</a>
+
   <div id="progresso" aria-hidden="true"></div>
 
   <!-- Topbar Contato -->
@@ -357,7 +378,7 @@
               <i data-lucide="map-pin" class="w-7 h-7"></i>
             </div>
             <div>
-              <h3 class="text-xl font-bold text-slate-900 mb-2">Localização</h3>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">Localização</h2>
               <p class="text-slate-600 text-[15px] leading-relaxed">Rua Edgar Pinho Filho, 360<br>Vila União<br>Fortaleza – Ceará</p>
             </div>
           </a>
@@ -367,7 +388,7 @@
               <i data-lucide="phone" class="w-7 h-7"></i>
             </div>
             <div>
-              <h3 class="text-xl font-bold text-slate-900 mb-1">Contato Direto</h3>
+              <h2 class="text-xl font-bold text-slate-900 mb-1">Contato Direto</h2>
               <p class="text-slate-900 font-black text-3xl tracking-tight mt-1 mb-2">(85) 3103-1104</p>
               <p class="text-slate-500 text-sm">Seg a Sex, 08:00 - 17:00 hs</p>
             </div>
@@ -396,7 +417,8 @@
             { title: "Transparência Salarial 1º Sem/2025", icon: "download" },
             { title: "Transparência Salarial 2º Sem/2025", icon: "download" },
             { title: "Declaração de Igualdade 2º Sem/2025", icon: "file-check" },
-            { title: "Transparência Salarial 1º Sem/2026", icon: "download" }
+            { title: "Transparência Salarial 1º Sem/2026", icon: "download" },
+            { title: "Transparência Salarial 2º Sem/2026", icon: "download" }
           ];
           
           // Os documentos ainda não foram publicados: aparecem como "Em breve" (e não como link que não abre nada)
@@ -404,7 +426,7 @@
             document.write(`
               <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm flex items-center justify-between gap-3">
                 <span class="text-sm font-bold text-slate-700">${doc.title}</span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded shrink-0">Em breve</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded shrink-0">Em breve</span>
               </div>
             `);
           });
@@ -427,17 +449,17 @@
 
         <form class="space-y-8" onsubmit="enviarDenuncia(event)" novalidate>
           <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-6">
-            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Identificação (Opcional)</h3>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Identificação (Opcional)</h2>
             <p class="-mt-3 text-xs text-slate-500">Deixe em branco para enviar de forma anônima. Só preencha se quiser que a gente fale com você.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <input type="text" id="denNome" placeholder="Nome Completo" maxlength="150" autocomplete="name" class="sm:col-span-2 w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
-              <input type="tel" id="denTelefone" placeholder="Telefone" maxlength="20" autocomplete="tel" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
-              <input type="email" id="denEmail" placeholder="E-mail" maxlength="255" autocomplete="email" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
+              <input type="text" id="denNome" aria-label="Nome completo (opcional)" placeholder="Nome Completo" maxlength="150" autocomplete="name" class="sm:col-span-2 w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
+              <input type="tel" id="denTelefone" aria-label="Telefone (opcional)" placeholder="Telefone" maxlength="20" autocomplete="tel" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
+              <input type="email" id="denEmail" aria-label="E-mail (opcional)" placeholder="E-mail" maxlength="255" autocomplete="email" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none">
             </div>
           </div>
 
           <div>
-            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Motivo da Denúncia *</h3>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Motivo da Denúncia *</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <script>
                 ['Assédio moral ou sexual', 'Discriminação', 'Fraude ou corrupção', 'Descumprimento de normas', 'Conflito de interesses', 'Outros'].forEach(tipo => {
@@ -453,8 +475,8 @@
           </div>
 
           <div>
-            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Relato do Fato *</h3>
-            <textarea id="denRelato" rows="6" maxlength="5000" placeholder="Descreva os detalhes: o que aconteceu, quem estava envolvido, quando e onde ocorreu..." class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-red-500 outline-none text-sm resize-none"></textarea>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Relato do Fato *</h2>
+            <textarea id="denRelato" aria-label="Relato do fato" rows="6" maxlength="5000" placeholder="Descreva os detalhes: o que aconteceu, quem estava envolvido, quando e onde ocorreu..." class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-red-500 outline-none text-sm resize-none"></textarea>
           </div>
 
           <!-- armadilha para robôs: pessoa de verdade não vê nem preenche -->
@@ -494,8 +516,8 @@
                   </div>
                   <p class="text-slate-600 text-sm mb-4 leading-relaxed">${vaga.desc}</p>
                   <div class="flex gap-2 text-xs font-medium text-slate-500">
-                    <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Local: Ceará</span>
-                    <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Req: ${vaga.req}</span>
+                    <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Local: Ceará</span>
+                    <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">Req: ${vaga.req}</span>
                   </div>
                 </div>
                 <div class="shrink-0 w-full md:w-auto">
@@ -512,7 +534,7 @@
       <!-- Banco de talentos: a pessoa diz o que faz e o e-mail dela abre pronto, é só anexar o currículo -->
       <section id="enviar-curriculo" class="mt-10 scroll-mt-28 bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100" data-revelar>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Não achou a sua vaga? Envie seu currículo</h2>
-        <p class="text-slate-600 mt-2 mb-8 leading-relaxed">Conte o que você faz e mande o seu currículo. O RH da Athos analisa e entra em contato se houver uma oportunidade para você.</p>
+        <p class="text-slate-600 mt-2 mb-8 leading-relaxed">Conte o que você faz e mande o seu currículo. O RH da Athos analisa e entra em contato se houver uma oportunidade para você. Guardamos o currículo por até 12 meses; para tirar antes, é só responder ao seu e-mail.</p>
 
         <form id="formCurriculo" onsubmit="enviarCurriculo(event)" class="space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -695,7 +717,7 @@
       const assunto = 'Currículo - ' + funcao + ' - ' + nome;
       const corpo = 'Olá! Quero enviar o meu currículo para o RH da Athos.\r\n\r\n'
         + 'Nome: ' + nome + '\r\nTelefone: ' + telefone + '\r\nEm que trabalho: ' + funcao + '\r\n\r\n'
-        + 'O meu currículo está em anexo.\r\n';
+        + 'O meu currículo está em anexo. Autorizo a Athos a guardar por até 12 meses, para vagas que combinem comigo.\r\n';
       const parametros = (assuntoNome) => assuntoNome + '=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
 
       const linkEmail = document.getElementById('curAbrirEmail');
@@ -946,6 +968,33 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(true); });
       addEventListener('resize', () => { if (innerWidth >= 1024) fechar(false); });
       addEventListener('hashchange', () => setTimeout(marcar, 0));
+    })();
+  </script>
+  <!-- ===== ACESSIBILIDADE: o símbolo fica sempre à vista, no canto de baixo ===== -->
+  <button type="button" id="botao-acessivel" aria-haspopup="dialog" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.4" r="1.7" fill="currentColor" stroke="none"/><path d="M4.8 8.6c2.4.9 4.8 1.3 7.2 1.3s4.8-.4 7.2-1.3"/><path d="M12 9.9v4.4l-2.8 6.2"/><path d="M12 14.3l2.8 6.2"/></svg></button>
+  <dialog id="janela-acessivel" aria-labelledby="ac-titulo">
+    <h2 id="ac-titulo">Acessibilidade</h2>
+    <p>Dá para usar este site só com o teclado (a tecla Tab anda pela página e a Enter abre) e com leitor de tela.</p>
+    <div class="ac-botoes"><button type="button" id="ac-maior" aria-pressed="false">Letra maior</button></div>
+    <p>Encontrou alguma dificuldade? <a href="#contato" id="ac-contato">Conte para a gente</a>.</p>
+    <button type="button" id="ac-fechar">Fechar</button>
+  </dialog>
+  <script>
+    (function () {
+      const pega = (id) => document.getElementById(id), janela = pega('janela-acessivel'), maior = pega('ac-maior');
+      const letra = (ligada) => { document.documentElement.classList.toggle('letra-maior', ligada); maior.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+        try { ligada ? sessionStorage.setItem('letra-maior', '1') : sessionStorage.removeItem('letra-maior'); } catch (_) {} };
+      try { if (sessionStorage.getItem('letra-maior')) letra(true); } catch (_) {}
+      pega('botao-acessivel').addEventListener('click', () => janela.showModal());
+      pega('ac-fechar').addEventListener('click', () => janela.close());
+      pega('ac-contato').addEventListener('click', () => janela.close());
+      maior.addEventListener('click', () => letra(maior.getAttribute('aria-pressed') !== 'true'));
+      // Pula o cabeçalho: leva o teclado e o leitor de tela direto para a página que está aberta, sem trocar de aba
+      pega('pular-menu').addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const pagina = [...document.querySelectorAll('main')].find(m => m.offsetParent !== null);
+        if (pagina) { pagina.setAttribute('tabindex', '-1'); pagina.focus({ preventScroll: true }); pagina.scrollIntoView(); }
+      });
     })();
   </script>
 </body>
