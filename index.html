@@ -2,6 +2,9 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
+  <!-- De onde a página pode buscar coisas e para onde pode mandar (o resto o navegador barra). Quando o servidor for
+       para a internet, o endereço dele tem de estar no connect-src -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com/lucide@0.460.0/ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self' https://athosassessoriaeservicos.com.br; connect-src 'self' http://localhost:8080 https://portal-conecta-api.onrender.com; form-action 'self'; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Athos Assessoria & Serviços Corporativos</title>
   <meta name="description" content="Athos Assessoria e Serviços: excelência em mão de obra terceirizada e assessoria especializada para condomínios, indústrias e empresas no Ceará.">
@@ -16,7 +19,6 @@
   <meta property="og:url" content="https://yurilarri.github.io/projeto-athos/">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Versões fixas: se as bibliotecas mudarem, o site não quebra sozinho -->
-  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- SweetAlert2 para os alertas profissionais -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
@@ -149,6 +151,8 @@
     @keyframes onda-whats { from { transform: scale(1); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
     @media print { #botao-whatsapp { display: none; } }
   </style>
+  <!-- O visual pronto. Mudou alguma classe? Rode: python ferramentas/gerar_css.py athos -->
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
   <div id="progresso" aria-hidden="true"></div>
