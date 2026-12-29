@@ -647,7 +647,7 @@
     const NO_COMPUTADOR = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
     const SERVIDOR_SO_NO_COMPUTADOR = /localhost|127\.0\.0\.1/.test(API);
 
-    // Botões do Portal do Colaborador (igual aos sites da Conceito, Select e Prime):
+    // Botões do Portal do Colaborador:
     // no computador abrem o portal do computador; na internet, enquanto o portal não está no ar, mostram um aviso.
     document.querySelectorAll('[data-portal]').forEach(link => {
       if (NO_COMPUTADOR) return;
